@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Saeed Anwar — AI Security Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#050a0e; --bg2:#080f14; --surface:#0d1821; --surface2:#112030;
+  --accent:#00d4ff; --accent2:#00ff9f; --accent3:#ff6b35;
+  --text:#c8d8e4; --text-dim:#5a7a8a; --text-bright:#eaf4f8;
+  --border:rgba(0,212,255,0.12); --glow:0 0 30px rgba(0,212,255,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:none;}
+.cursor{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform 0.1s;box-shadow:0 0 12px var(--accent);}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(0,212,255,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform 0.15s,width 0.2s,height 0.2s,border-color 0.2s;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:1000;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(5,10,14,0.95) 0%,transparent 100%);backdrop-filter:blur(8px);}
+.nav-logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:2px;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-links a:hover::after{width:100%;}
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 80px;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,255,0.06) 0%,transparent 70%);top:50%;left:60%;transform:translate(-50%,-50%);animation:orbP 6s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,255,159,0.04) 0%,transparent 70%);top:20%;left:20%;animation:orbP 8s ease-in-out infinite reverse;}
+@keyframes orbP{0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}}
+.orb2{transform:none;animation:orbP2 8s ease-in-out infinite reverse;}
+@keyframes orbP2{0%,100%{opacity:0.4;transform:scale(1);}50%{opacity:0.8;transform:scale(1.1);}}
+.hero-content{position:relative;z-index:2;max-width:900px;}
+.hero-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp 0.6s 0.2s forwards;}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--accent);}
+.hero-name{font-size:clamp(52px,7vw,96px);font-weight:800;line-height:0.95;color:var(--text-bright);margin-bottom:8px;opacity:0;animation:fadeUp 0.6s 0.35s forwards;}
+.hero-name span{color:transparent;-webkit-text-stroke:1px var(--accent);}
+.hero-title{font-family:'Space Mono',monospace;font-size:clamp(13px,1.5vw,17px);color:var(--accent2);margin-bottom:40px;opacity:0;animation:fadeUp 0.6s 0.5s forwards;min-height:24px;}
+.blink{display:inline-block;width:10px;height:18px;background:var(--accent2);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:16px;color:var(--text);line-height:1.8;max-width:580px;margin-bottom:50px;opacity:0;animation:fadeUp 0.6s 0.65s forwards;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.8s forwards;}
+.btn-p{padding:14px 32px;background:var(--accent);color:var(--bg);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background 0.2s,box-shadow 0.2s;}
+.btn-p:hover{background:var(--accent2);box-shadow:0 0 30px rgba(0,255,159,0.3);}
+.btn-o{padding:14px 32px;border:1px solid rgba(0,212,255,0.3);color:var(--accent);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:border-color 0.2s,background 0.2s;}
+.btn-o:hover{background:rgba(0,212,255,0.06);border-color:var(--accent);}
+.hero-stats{position:absolute;right:60px;bottom:80px;display:flex;flex-direction:column;gap:24px;opacity:0;animation:fadeLeft 0.8s 1s forwards;}
+.stat-item{text-align:right;padding:16px 20px;border-right:2px solid var(--accent);background:rgba(0,212,255,0.03);}
+.stat-num{font-size:36px;font-weight:800;color:var(--accent);line-height:1;}
+.stat-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+section{padding:100px 60px;position:relative;z-index:2;}
+.sec-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-label::before{content:'';width:40px;height:1px;background:var(--accent);}
+.sec-title{font-size:clamp(32px,4vw,52px);font-weight:800;color:var(--text-bright);margin-bottom:60px;line-height:1.1;}
+.sec-title span{color:var(--accent);}
+.terminal{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;box-shadow:var(--glow);}
+.t-bar{background:var(--surface2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.dot{width:12px;height:12px;border-radius:50%;}
+.dr{background:#ff5f57;} .dy{background:#ffbd2e;} .dg{background:#28ca41;}
+.t-name{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);margin-left:8px;}
+.t-body{padding:24px 28px;font-family:'Space Mono',monospace;font-size:13px;line-height:2;}
+.tp{color:var(--accent2);} .tc{color:var(--text);} .tcm{color:var(--text-dim);}
+.tk{color:var(--accent);} .tv{color:var(--accent3);} .ts{color:#98e4a5;}
+#research{background:var(--bg2);}
+.r-card{border:1px solid var(--border);background:var(--surface);padding:40px;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;}
+.r-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));}
+.r-card:hover{border-color:rgba(0,212,255,0.3);box-shadow:var(--glow);}
+.r-badge{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;background:rgba(0,255,159,0.08);border:1px solid rgba(0,255,159,0.2);padding:4px 12px;display:inline-block;margin-bottom:20px;}
+.r-title{font-size:22px;font-weight:700;color:var(--text-bright);margin-bottom:8px;line-height:1.3;}
+.r-meta{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);margin-bottom:24px;}
+.r-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px;padding:24px;background:rgba(0,212,255,0.03);border:1px solid var(--border);}
+.rstat{text-align:center;}
+.rnum{font-size:28px;font-weight:800;color:var(--accent);line-height:1;}
+.rlabel{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:1px;margin-top:6px;}
+.r-buls{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.r-buls li{font-size:14px;color:var(--text);padding-left:20px;position:relative;line-height:1.6;}
+.r-buls li::before{content:'>';position:absolute;left:0;color:var(--accent);}
+.r-links{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;}
+.rl{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(0,212,255,0.3);padding-bottom:2px;transition:color 0.2s,border-color 0.2s;}
+.rl:hover{color:var(--accent2);border-color:var(--accent2);}
+.exp-grid{display:flex;flex-direction:column;gap:2px;}
+.exp-item{border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:border-color 0.3s;}
+.exp-item:hover{border-color:rgba(0,212,255,0.25);}
+.exp-hdr{padding:28px 32px;display:grid;grid-template-columns:1fr auto;align-items:start;gap:20px;cursor:pointer;position:relative;padding-right:70px;}
+.exp-hdr::after{content:'+';font-family:'Space Mono',monospace;font-size:20px;color:var(--accent);position:absolute;right:32px;top:50%;transform:translateY(-50%);transition:transform 0.3s;}
+.exp-item.open .exp-hdr::after{transform:translateY(-50%) rotate(45deg);}
+.exp-role{font-size:18px;font-weight:700;color:var(--text-bright);margin-bottom:6px;}
+.exp-org{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);}
+.exp-date{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);white-space:nowrap;text-align:right;}
+.exp-loc{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);margin-top:2px;text-align:right;}
+.exp-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.exp-item.open .exp-body{max-height:400px;}
+.exp-cnt{padding:0 32px 28px;border-top:1px solid var(--border);}
+.exp-buls{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:16px;}
+.exp-buls li{font-size:14px;color:var(--text);padding-left:28px;position:relative;line-height:1.6;}
+.exp-buls li::before{content:'//';position:absolute;left:0;color:var(--accent2);font-family:'Space Mono',monospace;font-size:11px;}
+#skills{background:var(--bg2);}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.sk-card{border:1px solid var(--border);background:var(--surface);padding:28px;transition:border-color 0.3s,transform 0.3s;position:relative;overflow:hidden;}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity 0.3s;}
+.sk-card:hover{border-color:rgba(0,212,255,0.25);transform:translateY(-3px);}
+.sk-card:hover::before{opacity:1;}
+.sk-icon{font-size:28px;margin-bottom:16px;display:block;}
+.sk-cat{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+.sk-items{display:flex;flex-wrap:wrap;gap:8px;}
+.sk-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--text);background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.1);padding:4px 10px;transition:all 0.2s;}
+.sk-tag:hover{background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3);color:var(--accent);}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+.cert-card{border:1px solid var(--border);background:var(--surface);padding:20px 24px;display:flex;align-items:center;gap:16px;text-decoration:none;transition:border-color 0.3s,background 0.3s;}
+.cert-card:hover{border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.03);}
+.c-badge{width:44px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.bg{background:rgba(66,133,244,0.1);} .bi{background:rgba(255,107,53,0.1);} .bb{background:rgba(0,90,255,0.1);}
+.c-name{font-size:13px;font-weight:600;color:var(--text-bright);line-height:1.3;margin-bottom:4px;}
+.c-iss{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);}
+.c-arr{margin-left:auto;font-family:'Space Mono',monospace;font-size:14px;color:var(--accent);flex-shrink:0;}
+#contact{background:var(--bg2);text-align:center;}
+.con-box{max-width:600px;margin:0 auto;}
+.con-desc{font-size:16px;color:var(--text);line-height:1.8;margin-bottom:48px;}
+.con-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
+.con-link{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-dim);text-decoration:none;padding:12px 24px;border:1px solid var(--border);letter-spacing:1px;transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+.con-link:hover{color:var(--accent);border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.04);}
+.con-email{font-family:'Space Mono',monospace;font-size:18px;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(0,212,255,0.3);padding-bottom:4px;}
+.con-email:hover{color:var(--accent2);}
+footer{padding:24px 60px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;}
+.ft{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);}
+.fa{color:var(--accent);}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.sp{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:9999;box-shadow:0 0 10px var(--accent);}
+@media(max-width:768px){nav{padding:16px 24px;}.nav-links{display:none;}section{padding:70px 24px;}#hero{padding:100px 24px 70px;}.hero-stats{display:none;}.r-stats{grid-template-columns:repeat(2,1fr);}footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center;}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+<div class="sp" id="sp"></div>
+
+<nav>
+  <div class="nav-logo">MSA_<span style="opacity:0.4">portfolio.sh</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">AI Security Researcher</div>
+    <h1 class="hero-name">Muhammad<br><span>Saeed</span> Anwar</h1>
+    <div class="hero-title"><span id="typed"></span><span class="blink"></span></div>
+    <p class="hero-desc">Research-focused CS graduate specialising in LLM security, adversarial AI, and red-teaming. Author of a multilingual prompt injection benchmark evaluated across 5 production-grade language models. Currently teaching at CUST and applying to MS programs in Germany, South Korea, and Australia.</p>
+    <div class="hero-btns">
+      <a href="#research" class="btn-p">View Research</a>
+      <a href="#contact" class="btn-o">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num" data-target="250">0</div><div class="stat-label">Attack Samples</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="14">0</div><div class="stat-label">Languages</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="5">0</div><div class="stat-label">LLMs Evaluated</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="8">0</div><div class="stat-label">Certifications</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-label">whoami</div>
+  <h2 class="sec-title">About <span>Me</span></h2>
+  <div class="terminal reveal">
+    <div class="t-bar"><span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span><span class="t-name">saeed@research:~$ cat profile.json</span></div>
+    <div class="t-body">
+      <div><span class="tp">$ </span><span class="tc">cat profile.json</span></div>
+      <div>&nbsp;</div>
+      <div><span class="tcm">{</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"name"</span><span class="tcm">:</span> <span class="ts">"Muhammad Saeed Anwar"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"role"</span><span class="tcm">:</span> <span class="ts">"AI Security Researcher + Lab Instructor"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"location"</span><span class="tcm">:</span> <span class="ts">"Islamabad, Pakistan"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"degree"</span><span class="tcm">:</span> <span class="ts">"B.S. Computer Science, CUST (2020-2024)"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"gpa"</span><span class="tcm">:</span> <span class="tv">2.94</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"research_focus"</span><span class="tcm">: [</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"LLM Security & Red-Teaming"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"Formal Verification of Prompt Hierarchies"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"RAG Security & Adversarial Robustness"</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ts">"Defensive Cybersecurity Operations"</span></div>
+      <div>&nbsp;&nbsp;<span class="tcm">],</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"ielts"</span><span class="tcm">:</span> <span class="tv">6.5</span><span class="tcm">,</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"languages"</span><span class="tcm">: [</span><span class="ts">"Urdu (native)"</span><span class="tcm">, </span><span class="ts">"English (B2)"</span><span class="tcm">, </span><span class="ts">"German (A1)"</span><span class="tcm">],</span></div>
+      <div>&nbsp;&nbsp;<span class="tk">"status"</span><span class="tcm">:</span> <span class="ts">"Open to MS programs & research collaborations"</span></div>
+      <div><span class="tcm">}</span></div>
+      <div>&nbsp;</div>
+      <div><span class="tp">$ </span><span class="blink" style="width:8px;height:14px;"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="sec-label">./research</div>
+  <h2 class="sec-title">Research <span>Publication</span></h2>
+  <div class="r-card reveal">
+    <div class="r-badge">Pre-print · 2026 · DOI Assigned</div>
+    <div class="r-title">Prompt Injection Attacks in LLMs: Threat Analysis, Empirical Dataset Construction &amp; Critical Mitigation Gaps</div>
+    <div class="r-meta">Muhammad Saeed Anwar — Capital University of Science &amp; Technology, Islamabad</div>
+    <div class="r-stats">
+      <div class="rstat"><div class="rnum">250</div><div class="rlabel">Attack Samples</div></div>
+      <div class="rstat"><div class="rnum">14</div><div class="rlabel">Languages</div></div>
+      <div class="rstat"><div class="rnum">63%</div><div class="rlabel">RAG Bypass Rate</div></div>
+      <div class="rstat"><div class="rnum">5.57x</div><div class="rlabel">Indirect ASR</div></div>
+    </div>
+    <ul class="r-buls">
+      <li>Constructed a 250-sample multilingual benchmark spanning 5 attack categories and 16 subcategories across 14 languages with expert annotation (Cohen's kappa ≥ 0.61)</li>
+      <li>Cross-model evaluation: GPT-4, Claude 3 Opus, Llama 2 70B, Mistral 8×7B, Gemini 1.5 Pro under blind annotation with 3-trial majority voting</li>
+      <li>RAG architectures achieve 63% average bypass rate even in hardened commercial deployments</li>
+      <li>Multi-turn attacks escalate ASR 5.5× from turn 1 to turn 10, exposing systematic gap in conversational safety</li>
+      <li>Identified and formalised 6 critical research gaps in LLM security</li>
+    </ul>
+    <div class="r-links">
+      <a href="https://github.com/MuhammadSaeedAnwar/prompt-injection-llm-benchmark" target="_blank" class="rl">GitHub Repository →</a>
+      <a href="https://doi.org/10.5281/zenodo.19364462" target="_blank" class="rl">Research Paper (DOI) →</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-label">./experience</div>
+  <h2 class="sec-title">Work <span>Experience</span></h2>
+  <div class="exp-grid">
+
+    <div class="exp-item open">
+      <div class="exp-hdr" onclick="tog(this)">
+        <div><div class="exp-role">Lab Engineer / Instructor</div><div class="exp-org">Capital University of Science &amp; Technology</div></div>
+        <div><div class="exp-date">Sep 2025 – Present</div><div class="exp-loc">Islamabad, Pakistan</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-cnt"><ul class="exp-buls">
+        <li>Leading laboratory instruction for OOP, Web Application Development, ITP, and COAL</li>
+        <li>Managing hardware/software labs and mentoring students on secure software engineering</li>
+        <li>Designing lab manuals and assessments bridging theory with implementation</li>
+        <li>Automated Teams enrolment for 100+ students across 4 sections via PowerShell</li>
+      </ul></div></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-hdr" onclick="tog(this)">
+        <div><div class="exp-role">Network Engineering Intern</div><div class="exp-org">Government College Women University Sialkot</div></div>
+        <div><div class="exp-date">Dec 2024 – Jun 2025</div><div class="exp-loc">Sialkot, Pakistan</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-cnt"><ul class="exp-buls">
+        <li>Conducted penetration and vulnerability scans using nmap, Nikto, and Burp Suite</li>
+        <li>Analysed live network traffic with Wireshark, reducing attack surface by ~30%</li>
+        <li>Configured enterprise-grade routing, switching hardware, and firewalls</li>
+      </ul></div></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-hdr" onclick="tog(this)">
+        <div><div class="exp-role">Web3 Security Data Analytics Intern</div><div class="exp-org">Webacy (Remote)</div></div>
+        <div><div class="exp-date">Jul 2024 – Sep 2024</div><div class="exp-loc">New York, USA</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-cnt"><ul class="exp-buls">
+        <li>Investigated 10,000+ blockchain transaction records for DeFi anomalies</li>
+        <li>Built risk dashboards and contributed to smart contract risk-scoring models</li>
+        <li>Performed threat modelling on decentralised finance protocols</li>
+      </ul></div></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-hdr" onclick="tog(this)">
+        <div><div class="exp-role">Machine Learning Intern</div><div class="exp-org">Eziline Software House Pvt Ltd</div></div>
+        <div><div class="exp-date">Jul 2023 – Sep 2023</div><div class="exp-loc">Rawalpindi, Pakistan</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-cnt"><ul class="exp-buls">
+        <li>Spam email detection: 98.6% accuracy with Random Forest classifier</li>
+        <li>Credit card fraud detection: 95% recall with anomaly detection model</li>
+        <li>Python, TensorFlow, scikit-learn on real-world production datasets</li>
+      </ul></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-label">./skills</div>
+  <h2 class="sec-title">Technical <span>Skills</span></h2>
+  <div class="sk-grid">
+    <div class="sk-card reveal"><span class="sk-icon">🛡️</span><div class="sk-cat">Security &amp; Offensive</div><div class="sk-items"><span class="sk-tag">Penetration Testing</span><span class="sk-tag">LLM Red-Teaming</span><span class="sk-tag">Prompt Injection</span><span class="sk-tag">Vulnerability Assessment</span><span class="sk-tag">Smart Contract Audit</span><span class="sk-tag">OWASP Top 10</span><span class="sk-tag">Threat Modelling</span></div></div>
+    <div class="sk-card reveal"><span class="sk-icon">🔧</span><div class="sk-cat">Security Tools</div><div class="sk-items"><span class="sk-tag">Metasploit</span><span class="sk-tag">Burp Suite</span><span class="sk-tag">Wireshark</span><span class="sk-tag">Nmap</span><span class="sk-tag">Nikto</span><span class="sk-tag">Testssl</span><span class="sk-tag">Nslookup</span></div></div>
+    <div class="sk-card reveal"><span class="sk-icon">💻</span><div class="sk-cat">Programming</div><div class="sk-items"><span class="sk-tag">Python</span><span class="sk-tag">C++</span><span class="sk-tag">Java</span><span class="sk-tag">SQL</span><span class="sk-tag">JavaScript</span><span class="sk-tag">x86 Assembly</span><span class="sk-tag">PowerShell</span><span class="sk-tag">Bash</span></div></div>
+    <div class="sk-card reveal"><span class="sk-icon">🤖</span><div class="sk-cat">AI / ML</div><div class="sk-items"><span class="sk-tag">PyTorch</span><span class="sk-tag">TensorFlow</span><span class="sk-tag">scikit-learn</span><span class="sk-tag">HuggingFace</span><span class="sk-tag">RAG Pipelines</span><span class="sk-tag">NumPy</span><span class="sk-tag">Pandas</span><span class="sk-tag">OpenCV</span></div></div>
+    <div class="sk-card reveal"><span class="sk-icon">🌐</span><div class="sk-cat">Infrastructure</div><div class="sk-items"><span class="sk-tag">Linux/Unix</span><span class="sk-tag">Windows Server</span><span class="sk-tag">Firewalls</span><span class="sk-tag">Routing &amp; Switching</span><span class="sk-tag">TCP/IP</span><span class="sk-tag">VLANs</span></div></div>
+    <div class="sk-card reveal"><span class="sk-icon">🔗</span><div class="sk-cat">Blockchain / Web3</div><div class="sk-items"><span class="sk-tag">Smart Contract Audit</span><span class="sk-tag">DeFi Security</span><span class="sk-tag">Blockchain Analytics</span><span class="sk-tag">Risk Scoring</span></div></div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="sec-label">./certifications</div>
+  <h2 class="sec-title">Professional <span>Certifications</span></h2>
+  <div class="cert-grid reveal">
+    <a href="https://www.coursera.org/account/accomplishments/professional-cert/DVXYNRC5JXMZ" target="_blank" class="cert-card"><div class="c-badge bg">🔐</div><div><div class="c-name">Google Cybersecurity Professional</div><div class="c-iss">GOOGLE / COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/specialization/M2TCZKJGTMXU" target="_blank" class="cert-card"><div class="c-badge bi">🛡️</div><div><div class="c-name">ISC2 Certified in Cybersecurity (CC)</div><div class="c-iss">ISC2 / COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/professional-cert/3LDRADL398M4" target="_blank" class="cert-card"><div class="c-badge bb">🔵</div><div><div class="c-name">IBM Cybersecurity Analyst</div><div class="c-iss">IBM / COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/specialization/GC4T6669MXSP" target="_blank" class="cert-card"><div class="c-badge bi">🐍</div><div><div class="c-name">Python for Cybersecurity</div><div class="c-iss">COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/specialization/LWDRLU4MVPW9" target="_blank" class="cert-card"><div class="c-badge bi">⚔️</div><div><div class="c-name">Cybersecurity Attack &amp; Defense</div><div class="c-iss">COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/specialization/H8RRL2FH6G4U" target="_blank" class="cert-card"><div class="c-badge bb">🐧</div><div><div class="c-name">Linux &amp; Private Cloud Admin</div><div class="c-iss">IBM / COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/specialization/XT6EGDPU6K6D" target="_blank" class="cert-card"><div class="c-badge bb">🤖</div><div><div class="c-name">IBM Introduction to Machine Learning</div><div class="c-iss">IBM / COURSERA</div></div><div class="c-arr">↗</div></a>
+    <a href="https://www.coursera.org/account/accomplishments/professional-cert/8KXQEUSDXZ9Z" target="_blank" class="cert-card"><div class="c-badge bg">📊</div><div><div class="c-name">Google Advanced Data Analytics</div><div class="c-iss">GOOGLE / COURSERA</div></div><div class="c-arr">↗</div></a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-label">./contact</div>
+  <h2 class="sec-title">Get In <span>Touch</span></h2>
+  <div class="con-box reveal">
+    <p class="con-desc">Open to MS program discussions, research collaborations, and cybersecurity consultations. Currently applying to graduate programs in Germany, South Korea, and Australia.</p>
+    <div class="con-links">
+      <a href="https://github.com/MuhammadSaeedAnwar" target="_blank" class="con-link">⌥ GitHub</a>
+      <a href="https://linkedin.com/in/muhammadsaeedanwar" target="_blank" class="con-link">◈ LinkedIn</a>
+      <a href="https://github.com/MuhammadSaeedAnwar/prompt-injection-llm-benchmark" target="_blank" class="con-link">⊕ Research Repo</a>
+      <a href="https://doi.org/10.5281/zenodo.19364462" target="_blank" class="con-link">◉ DOI Paper</a>
+    </div>
+    <a href="mailto:malik.saed555@gmail.com" class="con-email">malik.saed555@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">© 2026 <span class="fa">Muhammad Saeed Anwar</span></div>
+  <div class="ft"><span class="fa">//</span> AI Security Researcher · Islamabad, Pakistan</div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-4+'px';cur.style.top=my-4+'px';});
+(function ar(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';requestAnimationFrame(ar);})();
+document.querySelectorAll('a,button,.exp-hdr,.sk-tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';ring.style.width=ring.style.height='50px';ring.style.borderColor='rgba(0,255,159,0.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.width=ring.style.height='32px';ring.style.borderColor='rgba(0,212,255,0.4)';});
+});
+
+// Scroll progress
+const spEl=document.getElementById('sp');
+window.addEventListener('scroll',()=>{spEl.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
+
+// Typed
+const phrases=['LLM Security Researcher','Adversarial AI Analyst','Red Team Specialist','Cybersecurity Engineer','Network Security Expert'];
+let pi=0,ci=0,del=false;
+const typedEl=document.getElementById('typed');
+function type(){const p=phrases[pi];if(!del){typedEl.textContent=p.slice(0,++ci);if(ci===p.length){del=true;setTimeout(type,1800);return;}}else{typedEl.textContent=p.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}setTimeout(type,del?40:75);}
+setTimeout(type,1200);
+
+// Counter
+function animCount(el){const t=parseFloat(el.dataset.target);let c=0;const inc=t/40;const s=()=>{c=Math.min(c+inc,t);el.textContent=(Number.isInteger(t)?Math.round(c):c.toFixed(0));if(c<t)requestAnimationFrame(s);};s();}
+let done=false;
+setTimeout(()=>{if(!done){done=true;document.querySelectorAll('.stat-num[data-target]').forEach(animCount);}},1500);
+
+// Reveal
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Accordion
+function tog(h){const i=h.closest('.exp-item'),o=i.classList.contains('open');document.querySelectorAll('.exp-item').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open');}
+</script>
+</body>
+</html>
